@@ -15,7 +15,7 @@ BLUE = (0, 0, 255)
 #ขนาดหน้าจอเกม
 SCREEN_WIDTH = 600
 SCREEN_HEIGHT = 300
-screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))#
 
 #แสดงหน้าจอเกม
 screen.fill(WHITE)
