@@ -20,6 +20,11 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            mouse_x = event.pos[0]
+            mouse_y = event.pos[1]
+            paddle_rect.centerx = mouse_x
+            paddle_rect.centery = mouse_y
 
     screen.fill(WHITE)
     screen.blit(paddle, paddle_rect)
