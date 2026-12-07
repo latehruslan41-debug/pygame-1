@@ -11,6 +11,7 @@ GREEN = (0,255,0)
 
 #ความเร็ว speed
 SPEED = 15
+BALL_SPEED=2
 #FPS
 FPS = 180
 clock=pygame.time.Clock()
@@ -24,28 +25,35 @@ paddle=pygame.image.load("Image/paddle.png")
 paddle=pygame.transform.scale(paddle,(120,30))#ขนาด paddle
 paddle_rect = paddle.get_rect()
 paddle_rect.centerx = SCREEN_W // 2 #กำหนอจุดเริ่มของ paddle
-paddle_rect.centery = SCREEN_H // 2 #กำหนอจุดเริ่มของ paddle
+paddle_rect.centery = SCREEN_H // 2+200 #กำหนอจุดเริ่มของ paddle
 #โหลดภาพ ball
 ball = pygame.image.load("Image/ball.png")
 ball = pygame.transform.scale(ball,(50,50)) #ขนาด ball
 ball_rect = ball.get_rect()
-ball_rect.x = random.randint(0,SCREEN_W)
-ball_rect.y=30
+ball_rect.x = random.randint(0,SCREEN_W-32) 
+ball_rect.y= 0 
+
 running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-        #การชน
+#การชน
         if paddle_rect.colliderect(ball_rect):
             ball_rect.left=random.randint(0,SCREEN_W-32)
+
+#รับค่าจากผู้เล่น
         
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT] and paddle_rect.left>0: #กำหนดวัตถุไม่ให้ทะลุจอซ้าย
             paddle_rect.x-=SPEED
         if keys[pygame.K_RIGHT] and paddle_rect.right<SCREEN_W: #กำหนดวัตถุไม่ให้ทะลุจอขวา
             paddle_rect.x+=SPEED
-    #แสดงภาพ
+
+#การเคลื่อนที่ลูกบอก
+        if ball_rect.y < SCREEN_H:
+            ball_rect.y+=BALL_SPEED
+#แสดงภาพ
     screen.fill(BLACK) # พื้นหลัง
     screen.blit(paddle, paddle_rect)
     screen.blit(ball,ball_rect)
