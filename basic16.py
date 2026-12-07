@@ -33,7 +33,12 @@ ball_rect = ball.get_rect()
 ball_rect.x = random.randint(0,SCREEN_W-ball_rect.width)
 ball_rect.y= 0 
 
+#score system
 score = 0
+font = pygame.font.Font("Font/Coiny.ttf", 30)
+score_txt = font.render("Score :"+str(score),True,WHITE)
+score_rect = score_txt.get_rect()
+score_rect.topleft=(10,10)
 running = True
 while running:
     for event in pygame.event.get():
@@ -63,6 +68,7 @@ while running:
     screen.fill(BLACK) # พื้นหลัง
     screen.blit(paddle, paddle_rect)
     screen.blit(ball,ball_rect)
+    screen.blit(score_txt,score_rect)
     pygame.display.update()
     clock.tick(FPS)
 
