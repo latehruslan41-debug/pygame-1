@@ -1,18 +1,27 @@
 import pygame
-
 pygame.init()
+pygame.display.set_caption("my-game")
+#ตั้งค่าสี (RGB)
+WHITE = (255,255,255)
+BLACK = (0,0,0)
+RED = (255,0,0)
+BLUE = (0,0,255)
 
-SCREEN_WIDTH = 600
-SCREEN_HEIGHT = 300
-screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-pygame.display.set_caption("Centered image")
+#ความเร็ว speed
+SPEED = 15
+#ขนาดหน้าจอ
+SCREEN_W = 600
+SCREEN_H = 300
+screen = pygame.display.set_mode((SCREEN_W,SCREEN_H))
+#โหลดภาพ
+paddle=pygame.image.load("Image/paddle.png")
+#ปรับขนาดภาพ
+paddle=pygame.transform.scale(paddle,(120,30))
 
-WHITE = (255, 255, 255)
-paddle = pygame.image.load("Image/paddle.png").convert_alpha()
-paddle = pygame.transform.scale(paddle, (120, 30))
-
-# วางจุดกึ่งกลางของรูปไว้ที่จุดกึ่งกลางของหน้าจอ
-paddle_rect = paddle.get_rect(center=screen.get_rect().center)
+#ตั้งค่าคุณสมบัติ
+paddle_rect = paddle.get_rect()
+paddle_rect.centerx = SCREEN_W // 2
+paddle_rect.centery = SCREEN_H // 2
 
 running = True
 while running:
@@ -20,20 +29,19 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-        # แสดงชื่อปุ่มทุกครั้งที่มีการกดปุ่มบนคีย์บอร์ด
-        # if event.type == pygame.KEYDOWN:
-        #     print(f"กดปุ่ม: {pygame.key.name(event.key)}")
         keys = pygame.key.get_pressed()
         if keys[pygame.K_UP]:
-            print("Up Arrow")
+            paddle_rect.y-=SPEED
         if keys[pygame.K_DOWN]:
-            print("Down Arrow")
+            paddle_rect.y+=SPEED
         if keys[pygame.K_LEFT]:
-            print("Left Arrow")
+            paddle_rect.x-=SPEED
         if keys[pygame.K_RIGHT]:
-            print("Right Arrow")
+            paddle_rect.x+=SPEED
+    #แสดงภาพ
     screen.fill(WHITE)
     screen.blit(paddle, paddle_rect)
     pygame.display.update()
 
 pygame.quit()
+
