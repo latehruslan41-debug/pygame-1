@@ -30,6 +30,7 @@ ball = pygame.image.load("Image/ball.png")
 ball = pygame.transform.scale(ball,(50,50)) #ขนาด ball
 ball_rect = ball.get_rect()
 ball_rect.x = random.randint(0,SCREEN_W)
+ball_rect.y=30
 running = True
 while running:
     for event in pygame.event.get():
