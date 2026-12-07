@@ -10,10 +10,10 @@ BLUE  = (0,0,255)
 GREEN = (0,255,0)
 
 #ความเร็ว speed
-SPEED = 15
+SPEED = 10
 BALL_SPEED=2
 #FPS
-FPS = 180
+FPS = 60
 clock=pygame.time.Clock()
 #ขนาดหน้าจอ
 SCREEN_W = 600
@@ -30,9 +30,10 @@ paddle_rect.centery = SCREEN_H // 2+200 #กำหนอจุดเริ่ม
 ball = pygame.image.load("Image/ball.png")
 ball = pygame.transform.scale(ball,(50,50)) #ขนาด ball
 ball_rect = ball.get_rect()
-ball_rect.x = random.randint(0,SCREEN_W-32) 
+ball_rect.x = random.randint(0,SCREEN_W-ball_rect.width)
 ball_rect.y= 0 
 
+score = 0
 running = True
 while running:
     for event in pygame.event.get():
@@ -41,7 +42,10 @@ while running:
 
 #การชน
     if paddle_rect.colliderect(ball_rect):
-        ball_rect.left=random.randint(0,SCREEN_W-32)
+        score+=10
+        print(score)
+        ball_rect.x = random.randint(0,SCREEN_W-ball_rect.width)
+        ball_rect.y = 0
 #รับค่าจากผู้เล่น
     keys = pygame.key.get_pressed()
     if keys[pygame.K_LEFT] and paddle_rect.left>0: #กำหนดวัตถุไม่ให้ทะลุจอซ้าย
@@ -53,7 +57,7 @@ while running:
     if ball_rect.y < SCREEN_H:
         ball_rect.y+=BALL_SPEED
     else:
-        ball_rect.x = random.randint(0,SCREEN_W-32) 
+        ball_rect.x = random.randint(0,SCREEN_W-ball_rect.width)
         ball_rect.y= 0 
 #แสดงภาพ
     screen.fill(BLACK) # พื้นหลัง
