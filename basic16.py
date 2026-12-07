@@ -29,8 +29,7 @@ paddle_rect.centery = SCREEN_H // 2 #กำหนอจุดเริ่มข�
 ball = pygame.image.load("Image/ball.png")
 ball = pygame.transform.scale(ball,(50,50)) #ขนาด ball
 ball_rect = ball.get_rect()
-ball_rect.center=(SCREEN_W // 2,SCREEN_H // 2-100) #กำหนอจุดเริ่มของ ball
-
+ball_rect.x = random.randint(0,SCREEN_W)
 running = True
 while running:
     for event in pygame.event.get():
