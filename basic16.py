@@ -41,7 +41,6 @@ while running:
 #การชน
         if paddle_rect.colliderect(ball_rect):
             ball_rect.left=random.randint(0,SCREEN_W-32)
-
 #รับค่าจากผู้เล่น
         
         keys = pygame.key.get_pressed()
