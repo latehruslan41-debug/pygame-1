@@ -48,7 +48,7 @@ while running:
 #การชน
     if paddle_rect.colliderect(ball_rect):
         score+=10
-        print(score)
+        score_txt = font.render("Score :"+str(score),True,WHITE)#แสดงผลscoreบนจอ
         ball_rect.x = random.randint(0,SCREEN_W-ball_rect.width)
         ball_rect.y = 0
 #รับค่าจากผู้เล่น
