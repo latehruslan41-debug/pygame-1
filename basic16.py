@@ -38,20 +38,23 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+
 #การชน
-        if paddle_rect.colliderect(ball_rect):
-            ball_rect.left=random.randint(0,SCREEN_W-32)
+    if paddle_rect.colliderect(ball_rect):
+        ball_rect.left=random.randint(0,SCREEN_W-32)
 #รับค่าจากผู้เล่น
-        
-        keys = pygame.key.get_pressed()
-        if keys[pygame.K_LEFT] and paddle_rect.left>0: #กำหนดวัตถุไม่ให้ทะลุจอซ้าย
-            paddle_rect.x-=SPEED
-        if keys[pygame.K_RIGHT] and paddle_rect.right<SCREEN_W: #กำหนดวัตถุไม่ให้ทะลุจอขวา
-            paddle_rect.x+=SPEED
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT] and paddle_rect.left>0: #กำหนดวัตถุไม่ให้ทะลุจอซ้าย
+        paddle_rect.x-=SPEED
+    if keys[pygame.K_RIGHT] and paddle_rect.right<SCREEN_W: #กำหนดวัตถุไม่ให้ทะลุจอขวา
+        paddle_rect.x+=SPEED
 
 #การเคลื่อนที่ลูกบอก
-        if ball_rect.y < SCREEN_H:
-            ball_rect.y+=BALL_SPEED
+    if ball_rect.y < SCREEN_H:
+        ball_rect.y+=BALL_SPEED
+    else:
+        ball_rect.x = random.randint(0,SCREEN_W-32) 
+        ball_rect.y= 0 
 #แสดงภาพ
     screen.fill(BLACK) # พื้นหลัง
     screen.blit(paddle, paddle_rect)
