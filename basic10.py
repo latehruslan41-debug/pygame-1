@@ -11,7 +11,6 @@ pygame.display.set_caption("Centered image")
 WHITE = (255, 255, 255)
 paddle = pygame.image.load("Image/paddle.png").convert_alpha()
 paddle = pygame.transform.scale(paddle, (120, 30))
-
 # วางจุดกึ่งกลางของรูปไว้ที่จุดกึ่งกลางของหน้าจอ
 paddle_rect = paddle.get_rect(center=screen.get_rect().center)
 
